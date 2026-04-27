@@ -1,0 +1,100 @@
+{
+  "format": "reactsim.case",
+  "version": 1,
+  "metadata": {
+    "app": "ReactSim",
+    "kind": "benchmark",
+    "benchmark_id": "no_isotermico_chaqueta",
+    "label": "No isotermico con chaqueta"
+  },
+  "simulation_input": {
+    "title": "Caso prueba - batch no isotermico con chaqueta",
+    "volume": {
+      "value": 1.0,
+      "unit": "L"
+    },
+    "reference_species": "A",
+    "species": [
+      {
+        "name": "A",
+        "stoich_coeff": -1.0,
+        "initial_concentration": {
+          "value": 2.0,
+          "unit": "mol/L"
+        }
+      },
+      {
+        "name": "P",
+        "stoich_coeff": 1.0,
+        "initial_concentration": {
+          "value": 0.0,
+          "unit": "mol/L"
+        }
+      }
+    ],
+    "kinetics": {
+      "mode": "power_law",
+      "use_arrhenius": true,
+      "rate_constant": null,
+      "pre_exponential_factor": {
+        "value": 2500000.0,
+        "unit": "1/s"
+      },
+      "activation_energy": {
+        "value": 55000.0,
+        "unit": "J/mol"
+      },
+      "orders": {
+        "A": 1.0,
+        "P": 0.0
+      },
+      "custom_expression": ""
+    },
+    "thermal": {
+      "mode": "jacket",
+      "initial_temperature": {
+        "value": 298.15,
+        "unit": "K"
+      },
+      "heat_of_reaction": {
+        "value": -65000.0,
+        "unit": "J/mol"
+      },
+      "density": {
+        "value": 1000.0,
+        "unit": "kg/m^3"
+      },
+      "heat_capacity": {
+        "value": 4180.0,
+        "unit": "J/kg/K"
+      },
+      "heat_transfer_coefficient": {
+        "value": 250.0,
+        "unit": "W/m^2/K"
+      },
+      "heat_transfer_area": {
+        "value": 1.8,
+        "unit": "m^2"
+      },
+      "jacket_temperature": {
+        "value": 290.0,
+        "unit": "K"
+      }
+    },
+    "solver": {
+      "strategy": "auto",
+      "method": "RK45",
+      "t_start": {
+        "value": 0.0,
+        "unit": "s"
+      },
+      "t_end": {
+        "value": 20.0,
+        "unit": "min"
+      },
+      "output_points": 250,
+      "rtol": 1e-06,
+      "atol": 1e-09
+    }
+  }
+}

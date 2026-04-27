@@ -1,0 +1,94 @@
+{
+  "format": "reactsim.case",
+  "version": 1,
+   "metadata": {
+     "app": "ReactSim",
+     "kind": "benchmark",
+     "benchmark_id": "fogler_ejemplo_9_1_batch_adiabatico",
+     "label": "Fogler Ejemplo 9-1 - Batch adiabatico",
+     "source": "Fogler 3ra ed., Ejemplo 9-1 apoyado en datos del Ejemplo 8-4",
+    "note": "La temperatura inicial usada en el modelo es la temperatura de mezcla equivalente a 535 R, consistente con la solucion del libro. El tiempo final del caso se fijo en el instante del benchmark para que el resultado final visible coincida con la comparacion de la tesis."
+   },
+   "simulation_input": {
+    "title": "Fogler Ejemplo 9-1 - batch adiabatico (benchmark a X=0.515)",
+    "volume": {
+      "value": 22.712,
+      "unit": "L"
+    },
+    "reference_species": "A",
+    "species": [
+      {
+        "name": "A",
+        "stoich_coeff": -1.0,
+        "initial_concentration": {
+          "value": 2.380239520958084,
+          "unit": "mol/L"
+        }
+      },
+      {
+        "name": "P",
+        "stoich_coeff": 1.0,
+        "initial_concentration": {
+          "value": 0.0,
+          "unit": "mol/L"
+        }
+      }
+    ],
+    "kinetics": {
+      "mode": "power_law",
+      "use_arrhenius": true,
+      "rate_constant": null,
+      "pre_exponential_factor": {
+        "value": 4707702858.182685,
+        "unit": "1/s"
+      },
+      "activation_energy": {
+        "value": 75.31979302728223,
+        "unit": "kJ/mol"
+      },
+      "orders": {
+        "A": 1.0,
+        "P": 0.0
+      },
+      "custom_expression": ""
+    },
+    "thermal": {
+      "mode": "adiabatic",
+      "initial_temperature": {
+        "value": 297.22222222222223,
+        "unit": "K"
+      },
+      "max_permissible_temperature": null,
+      "heat_of_reaction": {
+        "value": -88.24532075471699,
+        "unit": "kJ/mol"
+      },
+      "density": {
+        "value": 1000.0,
+        "unit": "kg/m^3"
+      },
+      "heat_capacity": {
+        "value": 4180.0,
+        "unit": "J/kg/K"
+      },
+      "heat_transfer_coefficient": null,
+      "heat_transfer_area": null,
+      "jacket_temperature": null
+    },
+     "solver": {
+       "strategy": "manual",
+       "method": "RK45",
+       "t_start": {
+         "value": 0.0,
+         "unit": "s"
+       },
+       "t_end": {
+        "value": 13.981123241131067,
+         "unit": "min"
+       },
+      "output_points": 300,
+       "rtol": 1e-09,
+       "atol": 1e-12
+     }
+   }
+ }

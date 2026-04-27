@@ -1,0 +1,79 @@
+{
+  "format": "reactsim.case",
+  "version": 1,
+  "metadata": {
+    "app": "ReactSim",
+    "kind": "benchmark",
+    "benchmark_id": "fogler_batch_first_order",
+    "label": "Fogler benchmark isotermico"
+  },
+  "simulation_input": {
+    "title": "Fogler benchmark - batch isotermico de primer orden",
+    "volume": {
+      "value": 1.0,
+      "unit": "L"
+    },
+    "reference_species": null,
+    "species": [
+      {
+        "name": "A",
+        "stoich_coeff": -1.0,
+        "initial_concentration": {
+          "value": 2.0,
+          "unit": "mol/L"
+        }
+      },
+      {
+        "name": "P",
+        "stoich_coeff": 1.0,
+        "initial_concentration": {
+          "value": 0.0,
+          "unit": "mol/L"
+        }
+      }
+    ],
+    "kinetics": {
+      "mode": "power_law",
+      "use_arrhenius": false,
+      "rate_constant": {
+        "value": 0.15,
+        "unit": "1/min"
+      },
+      "pre_exponential_factor": null,
+      "activation_energy": null,
+      "orders": {
+        "A": 1.0,
+        "P": 0.0
+      },
+      "custom_expression": ""
+    },
+    "thermal": {
+      "mode": "isothermal",
+      "initial_temperature": {
+        "value": 330.0,
+        "unit": "K"
+      },
+      "heat_of_reaction": null,
+      "density": null,
+      "heat_capacity": null,
+      "heat_transfer_coefficient": null,
+      "heat_transfer_area": null,
+      "jacket_temperature": null
+    },
+    "solver": {
+      "strategy": "auto",
+      "method": "RK45",
+      "t_start": {
+        "value": 0.0,
+        "unit": "s"
+      },
+      "t_end": {
+        "value": 25.0,
+        "unit": "min"
+      },
+      "output_points": 250,
+      "rtol": 1e-06,
+      "atol": 1e-09
+    }
+  }
+}

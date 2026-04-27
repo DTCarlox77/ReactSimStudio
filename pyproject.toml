@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["batch*"]
+exclude = ["tests*", "docs*", "public*", "benchmarks*"]
+
+[tool.setuptools.package-data]
+"batch.resources" = ["benchmarks/*.reactsim", "icons/*.png", "icons/*.svg"]
+
+[project]
+name = "reactsim"
+version = "1.0.0"
+description = "Simulador de reactores batch"
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6",
+    "numpy",
+    "scipy",
+    "matplotlib",
+]
+
+[project.scripts]
+reactsim = "batch.ui.main:main"
+ReactSim = "batch.ui.main:main"
